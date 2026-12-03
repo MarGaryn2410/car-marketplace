@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] { display: none !important; }
+    body { @apply bg-canvas text-ink; }
+    :focus-visible { outline: 2px solid theme('colors.ink'); outline-offset: 3px; }
+    input[type='checkbox'], input[type='radio'] { @apply border-line text-ink focus:ring-ink; }
+    select { @apply rounded-xl border-line bg-paper text-ink focus:border-ink focus:ring-ink; }
+    ::selection { @apply bg-ink text-paper; }
+}
+
+@layer components {
+    .market-button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+    .market-button-primary { @apply market-button border border-ink bg-ink text-paper hover:bg-black focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2; }
+    .market-button-secondary { @apply market-button border-[1.5px] border-ink bg-paper text-ink hover:bg-canvas focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2; }
+    .market-input { @apply rounded-xl border-line bg-paper px-3 py-2.5 text-sm text-ink shadow-none placeholder:text-muted focus:border-ink focus:ring-ink disabled:bg-canvas; }
+    .market-card { @apply rounded-2xl border border-line bg-paper shadow-sm; }
+    .market-link { @apply rounded text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline; }
+    [role='status'], [role='alert'] { @apply border border-ink bg-paper font-semibold text-ink; }
+    [role='status']::before { content: 'ⓘ '; }
+    [role='alert']::before { content: '! '; }
+}

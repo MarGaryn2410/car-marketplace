@@ -1,0 +1,1 @@
+<a href="{{ route('dashboard') }}" {{ $attributes->merge(['class' => 'shrink-0 rounded text-lg font-extrabold tracking-tight text-ink sm:text-xl']) }}>Car Marketplace<span class="sr-only"> home</span></a>
