@@ -34,7 +34,7 @@
             </div>
             <div class="flex min-h-0 flex-col gap-4 overflow-y-auto p-5">
                 <div x-show="step === 'makes'" class="flex flex-col gap-4">
-                    <div><x-input-label :for="$inputId.'-make-search'" value="Search make" /><x-text-input :id="$inputId.'-make-search'" x-ref="makeSearch" x-model="makeSearch" @keydown.enter.prevent class="mt-1 w-full" type="search" autocomplete="off" /></div>
+                    <div><x-input-label :for="$inputId.'-make-search'" value="Search make" /><x-text-input :id="$inputId.'-make-search'" x-ref="makeSearch" x-model="makeSearch" @keydown.enter.prevent="void 0" class="mt-1 w-full" type="search" autocomplete="off" /></div>
                     <div x-show="popularMakes.length > 0" class="flex flex-col gap-1">
                         <h3 class="py-2 text-xs font-bold uppercase tracking-wide text-muted">Popular</h3>
                         <template x-for="make in popularMakes" :key="make.id">
@@ -57,16 +57,16 @@
                 </div>
                 <div x-show="step === 'models'" class="flex flex-col gap-4">
                     <div class="flex items-center justify-between gap-3"><p class="min-w-0 break-words text-sm font-bold" x-text="currentMake?.name"></p><button type="button" @click="changeStep()" class="market-link shrink-0 underline">Change make</button></div>
-                    <div><x-input-label :for="$inputId.'-model-search'" value="Search model" /><x-text-input :id="$inputId.'-model-search'" x-ref="modelSearch" x-model="modelSearch" @keydown.enter.prevent class="mt-1 w-full" type="search" autocomplete="off" /></div>
+                    <div><x-input-label :for="$inputId.'-model-search'" value="Search model" /><x-text-input :id="$inputId.'-model-search'" x-ref="modelSearch" x-model="modelSearch" @keydown.enter.prevent="void 0" class="mt-1 w-full" type="search" autocomplete="off" /></div>
                     <p id="{{ $inputId }}-help" class="text-xs leading-5 text-muted">Select up to 10 models. Leave all unticked to search every model of this make.</p>
-                    <label class="flex min-h-11 items-center gap-3 text-sm font-semibold"><input id="{{ $inputId }}-select-all" type="checkbox" @disabled($initialAvailableCount === 0 || $initialAvailableCount > 10) :checked="allSelected" :disabled="availableIds.length === 0 || availableIds.length > limit" @change="toggleAll($event.target.checked)" />Select all models</label>
+                    <label class="flex min-h-11 items-center gap-3 text-sm font-semibold"><input id="{{ $inputId }}-select-all" type="checkbox" @disabled($initialAvailableCount === 0 || $initialAvailableCount > 10) :checked="allSelected" :disabled="availableIds.length === 0 || availableIds.length > limit" @keydown.enter.prevent="apply()" @change="toggleAll($event.target.checked)" />Select all models</label>
                     <p x-show="availableIds.length > limit" class="text-xs text-muted">This make has more than 10 models. Choose up to 10 individually.</p>
                     <p aria-live="polite" aria-atomic="true" class="text-xs font-semibold" x-text="selected.length + ' of 10 selected'"></p>
                     <fieldset aria-describedby="{{ $inputId }}-help" class="flex flex-col gap-1">
                         <legend class="sr-only">Models</legend>
                         <template x-for="model in filteredModels" :key="model.id">
                             <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-canvas">
-                                <input type="checkbox" :value="model.id" :checked="selected.includes(model.id)" :disabled="selected.length >= limit && !selected.includes(model.id)" @change="toggle(model.id, $event.target.checked)" />
+                                <input type="checkbox" :value="model.id" :checked="selected.includes(model.id)" :disabled="selected.length >= limit && !selected.includes(model.id)" @keydown.enter.prevent="apply()" @change="toggle(model.id, $event.target.checked)" />
                                 <span class="min-w-0 flex-1 break-words" x-text="model.name"></span><span class="shrink-0 text-xs text-muted" x-text="model.count + ' adverts'"></span>
                             </label>
                         </template>
