@@ -34,7 +34,7 @@ test('listing access follows seller verification and administrator responsibilit
     'guest' => ['guest', ['view']],
 ]);
 
-test('unpublished listings are private to their owner and administrators', function (ListingStatus $status) {
+test('unpublished listings are private to their owner and verified administrators', function (ListingStatus $status) {
     $listing = Listing::factory()->create(['status' => $status]);
     $otherUser = User::factory()->create();
     $admin = User::factory()->create(['is_admin' => true]);
@@ -43,6 +43,7 @@ test('unpublished listings are private to their owner and administrators', funct
     expect($otherUser->can('view', $listing))->toBeFalse();
     expect($listing->seller->can('view', $listing))->toBeTrue();
     expect($admin->can('view', $listing))->toBeTrue();
+    expect(User::factory()->unverified()->create(['is_admin' => true])->can('view', $listing))->toBeFalse();
 })->with([ListingStatus::Draft, ListingStatus::Hidden, ListingStatus::Withdrawn, ListingStatus::Sold]);
 
 test('owners may publish only drafts and withdrawn listings', function (ListingStatus $status, bool $allowed) {

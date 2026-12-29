@@ -11,7 +11,7 @@ class ListingPolicy
     public function view(?User $user, Listing $listing): bool
     {
         return $listing->status === ListingStatus::Published
-            || ($user !== null && ($user->id === $listing->seller_id || $user->is_admin));
+            || ($user !== null && ($user->id === $listing->seller_id || $user->can('access-admin')));
     }
 
     public function create(User $user): bool

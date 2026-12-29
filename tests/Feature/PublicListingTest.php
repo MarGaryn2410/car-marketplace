@@ -141,13 +141,19 @@ test('signed in users can see seller contact before verifying their own email', 
         ->assertDontSee('Sign in to see contact details')->assertDontSee($listing->seller->email);
 });
 
-test('unpublished detail pages return 404 publicly and allow owner and admin previews', function (ListingStatus $status) {
+test('unpublished detail pages return 404 publicly and allow owner and verified admin previews', function (ListingStatus $status) {
     $listing = Listing::factory()->create(['status' => $status]);
 
     $this->get(route('listings.show', $listing->slug))->assertNotFound();
     $this->actingAs(User::factory()->create())->get(route('listings.show', $listing->slug))->assertNotFound();
     $this->actingAs($listing->seller)->get(route('listings.show', $listing->slug))->assertOk()->assertSee('Private preview');
     $this->actingAs(User::factory()->create(['is_admin' => true]))->get(route('listings.show', $listing->slug))->assertOk();
+
+    $admin = User::factory()->unverified()->create(['is_admin' => true]);
+    $ownListing = Listing::factory()->for($admin, 'seller')->create(['status' => $status]);
+
+    $this->actingAs($admin)->get(route('listings.show', $ownListing->slug))->assertOk()->assertSee('Private preview');
+    $this->get(route('listings.show', $listing->slug))->assertNotFound();
 })->with([ListingStatus::Draft, ListingStatus::Withdrawn, ListingStatus::Hidden, ListingStatus::Sold]);
 
 test('public descriptions are escaped', function () {
