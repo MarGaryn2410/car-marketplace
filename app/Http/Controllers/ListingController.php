@@ -23,6 +23,8 @@ class ListingController extends Controller
 {
     public function index(Request $request): View
     {
+        Gate::authorize('sell', Listing::class);
+
         return view('listings.index', [
             'listings' => $request->user()->listings()->with(['make', 'carModel', 'media'])->latest()->paginate(12),
         ]);

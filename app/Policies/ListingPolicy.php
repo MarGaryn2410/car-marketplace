@@ -14,9 +14,14 @@ class ListingPolicy
             || ($user !== null && ($user->id === $listing->seller_id || $user->can('access-admin')));
     }
 
+    public function sell(User $user): bool
+    {
+        return ! $user->is_admin;
+    }
+
     public function create(User $user): bool
     {
-        return $user->hasVerifiedEmail();
+        return $this->sell($user) && $user->hasVerifiedEmail();
     }
 
     public function favorite(User $user, Listing $listing): bool
@@ -26,12 +31,12 @@ class ListingPolicy
 
     public function update(User $user, Listing $listing): bool
     {
-        return $user->hasVerifiedEmail() && $user->id === $listing->seller_id;
+        return $this->create($user) && $user->id === $listing->seller_id;
     }
 
     public function delete(User $user, Listing $listing): bool
     {
-        return $user->id === $listing->seller_id;
+        return $this->sell($user) && $user->id === $listing->seller_id;
     }
 
     public function publish(User $user, Listing $listing): bool

@@ -29,7 +29,7 @@ test('listing access follows seller verification and administrator responsibilit
     'owner' => ['owner', ['view', 'create', 'update', 'delete', 'favorite', 'withdraw', 'markAsSold']],
     'unverified owner' => ['unverified owner', ['view', 'delete', 'favorite']],
     'other seller' => ['other seller', ['view', 'create', 'favorite']],
-    'administrator' => ['administrator', ['view', 'create', 'hide', 'favorite']],
+    'administrator' => ['administrator', ['view', 'hide', 'favorite']],
     'unverified administrator' => ['unverified administrator', ['view', 'favorite']],
     'guest' => ['guest', ['view']],
 ]);

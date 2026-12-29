@@ -91,7 +91,11 @@
                 @forelse($listings as $listing)
                     <x-listing-card :listing="$listing" :saved="in_array($listing->id, $favoriteIds, true)" compact />
                 @empty
-                    <div class="market-card flex flex-col items-start gap-3 p-6 sm:col-span-2 xl:col-span-4"><p class="font-semibold">No published vehicle adverts yet.</p><p class="text-sm text-muted">When sellers publish their adverts, the latest cars will appear here.</p><x-secondary-button :href="route('listings.create')">Sell your car</x-secondary-button></div>
+                    <div class="market-card flex flex-col items-start gap-3 p-6 sm:col-span-2 xl:col-span-4"><p class="font-semibold">No published vehicle adverts yet.</p><p class="text-sm text-muted">When sellers publish their adverts, the latest cars will appear here.</p>
+                        @if (auth()->guest() || auth()->user()->can('sell', \App\Models\Listing::class))
+                            <x-secondary-button :href="route('listings.create')">Sell your car</x-secondary-button>
+                        @endif
+                    </div>
                 @endforelse
             </div>
         </section>

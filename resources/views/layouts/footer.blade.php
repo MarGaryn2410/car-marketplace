@@ -7,13 +7,17 @@
         <nav aria-label="Marketplace links" class="flex flex-col items-start gap-3">
             <h2 class="text-xs font-bold uppercase tracking-wider">Marketplace</h2>
             <a href="{{ route('listings.index') }}" class="market-link">Browse cars</a>
-            <a href="{{ route('listings.create') }}" class="market-link">Sell your car</a>
+            @if (auth()->guest() || auth()->user()->can('sell', \App\Models\Listing::class))
+                <a href="{{ route('listings.create') }}" class="market-link">Sell your car</a>
+            @endif
             <a href="{{ auth()->check() ? route('favorites.index') : route('login') }}" class="market-link">My favourites</a>
         </nav>
         <nav aria-label="Account links" class="flex flex-col items-start gap-3">
             <h2 class="text-xs font-bold uppercase tracking-wider">Your account</h2>
             @auth
-                <a href="{{ route('listings.mine') }}" class="market-link">My listings</a>
+                @can('sell', \App\Models\Listing::class)
+                    <a href="{{ route('listings.mine') }}" class="market-link">My listings</a>
+                @endcan
                 <a href="{{ route('profile.edit') }}" class="market-link">Profile</a>
             @else
                 <a href="{{ route('login') }}" class="market-link">Sign in</a>
